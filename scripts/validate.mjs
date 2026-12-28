@@ -14,7 +14,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SITE_URL = "https://justvasa.github.io/vodo-topo-pisan";
+const SITE_URL = "https://kovorojek.cz/vodo-topo-pisan";
 const errors = [];
 const warnings = [];
 

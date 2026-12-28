@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://justvasa.github.io/vodo-topo-pisan/sitemap.xml
+Sitemap: https://kovorojek.cz/vodo-topo-pisan/sitemap.xml

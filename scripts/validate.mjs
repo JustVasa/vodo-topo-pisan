@@ -14,7 +14,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SITE_URL = "https://vodo-topo-pisan.netlify.app";
+const SITE_URL = "https://vodo-topo-pisan.pages.dev";
 const errors = [];
 const warnings = [];
 

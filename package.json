@@ -1,0 +1,15 @@
+{
+  "name": "vodo-topo-pisan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Moderní statický web pro VODO–TOPO Milana Pišana – instalatérské a topenářské práce v Brně a okolí.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "validate": "node scripts/validate.mjs",
+    "check": "npm run validate"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

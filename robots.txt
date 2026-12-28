@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://justvasa.github.io/vodo-topo-pisan/sitemap.xml

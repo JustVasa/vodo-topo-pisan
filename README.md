@@ -2,9 +2,12 @@
 
 Nová podoba webu **VODO – TOPO Milana Pišana** – instalatérské a topenářské práce v Brně a okolí. Původní web běžel na platformě Webnode (zastaralá šablona, drobné šikmé písmo, nekvalitní stockové fotky v hlavičkách, galerie bez popisků a strukturálních dat, žádné informace o provozovateli). Nová verze je **čistě statický web psaný ručně** – HTML5, moderní CSS a vanilkový JavaScript, bez frameworku, bez builderu a **bez jediného externího požadavku** (všechny fonty, obrázky, ikony i mapa jsou lokální).
 
-> **Živý web (GitHub Pages):** https://kovorojek.cz/vodo-topo-pisan/ · **Repozitář:** https://github.com/JustVasa/vodo-topo-pisan · **Nastavení Pages:** https://github.com/JustVasa/vodo-topo-pisan/settings/pages
+> **Stav hostingu (28. 12. 2026):** web **zatím není veřejně dostupný** – je připravený ve složce `vodo-topo-pisan/` a v lokálním náhledu.
+> - **GitHub Pages** bylo vyzkoušeno a publikování jsem zase zrušil: uživatelský GitHub Pages web má nastavenou vlastní doménu jiného webu, takže GitHub Pages automaticky přesměrovávají všechny projektové stránky pod ni. Na tento cizí web se nijak nesahalo, jen bylo vypnuto publikování projektu `vodo-topo-pisan`.
+> - **Netlify** (účet `vasamariarich`) odmítá nové deploye kvůli vyčerpanému limitu kreditů („Account credit usage exceeded – new deploys are blocked until credits are added“).
+> - Web je připravený na libovolný statický hosting (vlastní doména, Netlify po doplnění kreditů, Cloudflare Pages, klasický FTP hosting) – postup viz [Nasazení](#nasazení). Díky relativním odkazům funguje v podadresáři i v kořeni domény.
 >
-> **Doména v metadatech:** `https://kovorojek.cz/vodo-topo-pisan/` – přesně odpovídá živému webu. Adresa `justvasa.github.io/vodo-topo-pisan/` na ni přesměrovává (301), protože uživatelský web `justvasa.github.io` má vlastní doménu `kovorojek.cz`. Web používá **relativní odkazy**, takže funguje v podadresáři i v kořeni libovolné domény; při změně domény stačí hromadně nahradit absolutní adresu v metadatech (viz [tahák](#6-doména)).
+> **Doména v metadatech (zástupná):** `https://vodo-topo-pisan.netlify.app/` – před spuštěním ji hromadně nahraďte finální adresou (viz [tahák](#6-doména)).
 >
 > **Lokální náhled:** `npm run dev` → http://127.0.0.1:4200
 >
@@ -75,12 +78,10 @@ Původní web **neměl ceník** ani podmínky půjčovny (ceny, kauce, délka p�
 
 ### 6. Doména
 
-Web je aktuálně živý na **`https://kovorojek.cz/vodo-topo-pisan/`** (GitHub Pages projekt `JustVasa/vodo-topo-pisan`; adresa `justvasa.github.io/vodo-topo-pisan/` na ni přesměrovává 301, protože uživatelský web `justvasa.github.io` má vlastní doménu `kovorojek.cz`).
-
-Všechny canonical URL, Open Graph, JSON-LD, `sitemap.xml` a `robots.txt` používají absolutní adresu **`https://kovorojek.cz/vodo-topo-pisan`** (bez koncového lomítka). Pokud web přesunete na jinou adresu nebo připojíte vlastní doménu (např. `https://vodotopo-pisan.cz`), proveďte hromadnou náhradu:
+Web zatím není veřejně nasazený. Všechny canonical URL, Open Graph, JSON-LD, `sitemap.xml` a `robots.txt` proto používají zástupnou absolutní adresu **`https://vodo-topo-pisan.netlify.app`** (bez koncového lomítka). Před spuštěním na finální adrese (vlastní doména, Netlify, Cloudflare Pages, …) proveďte hromadnou náhradu:
 
 ```bash
-grep -rl "kovorojek.cz/vodo-topo-pisan" . --include="*.html" --include="*.xml" --include="*.txt" --include="*.md"
+grep -rl "vodo-topo-pisan.netlify.app" . --include="*.html" --include="*.xml" --include="*.txt" --include="*.md"
 # poté hromadně nahraďte za finální doménu (bez koncového lomítka)
 ```
 
@@ -136,7 +137,7 @@ vodo-topo-pisan/
 ├── ochrana-osobnich-udaju/index.html   # Zásady ochrany osobních údajů
 ├── 404.html                            # Stránka nenalezena
 ├── robots.txt, sitemap.xml, site.webmanifest
-├── .nojekyll                           # Vypne Jekyll na GitHub Pages (servíruje vše včetně _headers)
+├── .nojekyll                           # Vypne Jekyll, kdyby web někdy běžel na GitHub Pages
 ├── _headers                            # Bezpečnostní hlavičky, CSP, cache (Netlify / Cloudflare Pages)
 ├── _redirects                          # Přesměrování starých a alternativních cest (Netlify)
 ├── .htmlvalidate.json                  # Konfigurace html-validate (recommended)
@@ -301,11 +302,11 @@ Zkopírujte `o-mne/index.html`, upravte `<title>`, meta popis, canonical, Open G
 
 ## Poznámky k souborům
 
-- **Relativní odkazy:** veškeré interní odkazy, obrázky, ikony, fonty, skripta i `data-full` v lightboxu jsou relativní (`assets/…` z kořene, `../assets/…` z podstránek). Web proto funguje v podadresáři (GitHub Pages) i v kořeni libovolné domény bez zásahu do odkazů. Absolutní adresy jsou jen v metadatech (canonical, Open Graph, JSON-LD, sitemap, robots) – při změně domény se mění jen tam.
-- **CSP a hlavičky:** `_headers` obsahuje přísnou CSP bez `unsafe-inline` a `unsafe-eval`, `frame-src 'none'`, HSTS a další bezpečnostní hlavičky. Uplatní se na Netlify / Cloudflare Pages (lokální server je také posílá); **GitHub Pages vlastní HTTP hlavičky nenastavuje**, tam se `_headers` ignoruje. Stránky samy jsou ale stále bez inline skriptů a stylů, bez iframů a bez externích requestů.
-- **Žádné externí requesty:** fonty jsou lokální WOFF2, obrázky lokální WebP, mapa lokální výřez OSM. Web při načtení nekomunikuje s žádnou cizí doménou (ověřeno testem na lokálu i na produkci).
-- **`_headers` a `_redirects`** jsou připravené pro Netlify / Cloudflare Pages. GitHub Pages je ignoruje – přesměrování `/sluzby` → `/sluzby/` (301), vlastní `404.html` a přesměrování `justvasa.github.io/vodo-topo-pisan/` → `kovorojek.cz/vodo-topo-pisan/` řeší sám. Aliasy a `.html` varianty z `_redirects` fungují jen na Netlify.
-- **`robots.txt`** a **`sitemap.xml`** používají doménu `kovorojek.cz/vodo-topo-pisan`; po změně domény je aktualizujte společně s canonical URL.
+- **Relativní odkazy:** veškeré interní odkazy, obrázky, ikony, fonty, skripta i `data-full` v lightboxu jsou relativní (`assets/…` z kořene, `../assets/…` z podstránek). Web proto funguje v podadresáři i v kořeni libovolné domény bez zásahu do odkazů. Absolutní adresy jsou jen v metadatech (canonical, Open Graph, JSON-LD, sitemap, robots) – při změně domény se mění jen tam.
+- **CSP a hlavičky:** `_headers` obsahuje přísnou CSP bez `unsafe-inline` a `unsafe-eval`, `frame-src 'none'`, HSTS a další bezpečnostní hlavičky. Uplatní se na Netlify / Cloudflare Pages a v lokálním serveru; hostingy bez podpory vlastních hlaviček (např. GitHub Pages) `_headers` ignorují. Stránky samy jsou bez inline skriptů a stylů, bez iframů a bez externích requestů.
+- **Žádné externí requesty:** fonty jsou lokální WOFF2, obrázky lokální WebP, mapa lokální výřez OSM. Web při načtení nekomunikuje s žádnou cizí doménou (ověřeno testem).
+- **`_headers` a `_redirects`** jsou připravené pro Netlify / Cloudflare Pages – `_headers` řeší bezpečnostní hlavičky, CSP a cache, `_redirects` přesměrovává varianty cest bez lomítka, `.html` koncovky a aliasy. Na hostingu, který je nepodporuje, se jednoduše ignorují (na GitHub Pages např. přesměrování `/sluzby` → `/sluzby/` a vlastní `404.html` fungují i bez nich).
+- **`robots.txt`** a **`sitemap.xml`** používají zástupnou doménu `vodo-topo-pisan.netlify.app`; po nasazení je aktualizujte společně s canonical URL.
 - **`site.webmanifest`** používá relativní `start_url`/`scope` (`./`) a relativní cesty ikon, takže funguje v podadresáři; obsahuje ikony 192, 512 a maskable 512, barvu motivu `#0a3346`.
 - **Lightbox a menu** jsou nativní `<dialog>` – fungují s focus trapem prohlížeče, Esc i návratem fokusu na spouštěcí prvek.
 - **Formulář bez JS** má `action="mailto:…"` – po odeslání otevře e-mailového klienta; s JS se použije bohatší validace a potvrzení.
@@ -325,7 +326,7 @@ Zkopírujte `o-mne/index.html`, upravte `<title>`, meta popis, canonical, Open G
 - Obrázky ve WebP, `width`/`height` proti CLS, `loading="lazy"` mimo první obrazovku, `fetchpriority="high"` a preload pro hero (home) a hlavní fotku (O mně); `srcset`/`sizes` pro hero, galerii, půjčovnu i mapu. Prvky viditelné při načtení se zobrazí bez reveal animace (rychlejší LCP).
 - Vlastní fonty (žádné externí požadavky na Google Fonts); **žádné iframy ani externí rámce**.
 - SEO: unikátní title/description, canonical, Open Graph + Twitter Card, JSON-LD (`Plumber` s `hasOfferCatalog`, `aggregateRating`, `openingHoursSpecification` a `sameAs`; `WebSite`, `FAQPage`, `ImageGallery`, `CollectionPage`, `ItemList`, `AboutPage`, `Person`, `ContactPage`, `BreadcrumbList`), sitemap.xml, robots.txt, site.webmanifest.
-- Bezpečnost: přísná CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` a `Cross-Origin-Opener-Policy` jsou připravené v `_headers` (uplatní se na Netlify / Cloudflare Pages; GitHub Pages vlastní hlavičky neumožňuje). Web neobsahuje inline skripty ani styly, iframy, externí requesty ani sledovací kódy.
+- Bezpečnost: přísná CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` a `Cross-Origin-Opener-Policy` jsou připravené v `_headers` (uplatní se na Netlify / Cloudflare Pages a v lokálním serveru). Web neobsahuje inline skripty ani styly, iframy, externí requesty ani sledovací kódy.
 - Tisk: `@media print` skryje navigaci, formulář, mapu, CTA a patičku a nechá obsah.
 
 ### Ověřeno při vývoji (28. 12. 2026)
@@ -351,10 +352,9 @@ Zkopírujte `o-mne/index.html`, upravte `<title>`, meta popis, canonical, Open G
 
   (U stránky O mně je LCP na simulovaném pomalém 4G pomalejší kvůli detailní fotce rozvodů – v reálném provozu je načtení okamžité; případně lze fotku zmenšit nebo vyměnit za méně detailní.)
 
-- **Produkční kontrola (GitHub Pages, 28. 12. 2026):**
-  - všech 8 stránek ze `sitemap.xml` vrací 200 na `https://kovorojek.cz/vodo-topo-pisan/`, neexistující cesta vrací 404 s vlastní stránkou, `/sluzby` (bez lomítka) → 301 `/sluzby/`, `justvasa.github.io/vodo-topo-pisan/` → 301 `kovorojek.cz/vodo-topo-pisan/`.
-  - na produkci znovu ověřeno: **83/83 funkčních testů**, **axe-core 0 porušení** (desktop + mobil + stavy menu/lightbox/formulář), **9 stránek × 15 šířek bez přetečení**, konzole bez chyb, žádné externí requesty.
-  - Lighthouse na produkci (domů): mobil **99 / 100 / 100 / 100** (LCP 1,4 s, CLS 0), desktop **100 / 100 / 100 / 100** (LCP 0,3 s).
+- **Ověření v podadresáři:** web byl otestovaný i při servírování z podadresáře (`/vodo-topo-pisan/`, tj. stejné podmínky jako projektové stránky na hostingu) – **83/83 funkčních testů**, **axe-core 0 porušení**, **9 stránek × 15 šířek bez přetečení**, konzole bez chyb, žádné externí requesty. Relativní odkazy tedy fungují v podadresáři i v kořeni.
+
+> **Stav produkce:** web zatím není veřejně hostovaný (viz úvod). Po nahrání na hosting podle sekce [Nasazení](#nasazení) doporučujeme znovu projít kontrolu odkazů, 404 a metadat na finální adrese.
 
 ---
 
@@ -362,25 +362,18 @@ Zkopírujte `o-mne/index.html`, upravte `<title>`, meta popis, canonical, Open G
 
 Web je čistě statický – na hosting se nahrává **obsah složky** `vodo-topo-pisan/`.
 
-### GitHub Pages (aktuální nasazení)
+### Stav: web zatím není veřejně hostovaný
 
-- **URL:** https://kovorojek.cz/vodo-topo-pisan/ (adresa `justvasa.github.io/vodo-topo-pisan/` na ni přesměrovává 301, protože uživatelský web `justvasa.github.io` má vlastní doménu `kovorojek.cz`)
-- **Repozitář:** https://github.com/JustVasa/vodo-topo-pisan (větev `main`) · **Nastavení:** https://github.com/JustVasa/vodo-topo-pisan/settings/pages
-- **Publikace:** Pages → *Deploy from a branch* → `main` / `/ (root)`. Soubor `.nojekyll` vypíná Jekyll, takže GitHub Pages servírují všechny soubory tak, jak jsou (včetně `_headers` a `_redirects`, které jsou pro Pages neškodné).
-- **Další úprava:** upravte soubory, commitněte a pošlete na GitHub – Pages se přestaví automaticky (~30–60 s):
-  ```bash
-  git add -A && git commit -m "Aktualizace webu" && git push
-  ```
-- **Vlastní doména:** v *Settings → Pages → Custom domain* zadejte doménu, nastavte DNS (A záznamy na GitHub Pages, případně `CNAME` pro subdoménu) a poté hromadně nahraďte `kovorojek.cz/vodo-topo-pisan` novou adresou podle [taháku](#6-doména). Relativní odkazy měnit nemusíte.
-- **Poznámka k bezpečnostním hlavičkám:** GitHub Pages neumožňuje nastavit vlastní HTTP hlavičky, takže CSP a ostatní hlavičky z `_headers` se na produkci neuplatní. Kdybyste chtěli přísnou CSP a dlouhou cache i na produkci, přesuňte web na Netlify / Cloudflare Pages (metadata by se jen přepsala na novou adresu).
-- **Přesměrování:** GitHub Pages automaticky přesměrovávají cesty bez koncového lomítka (`/sluzby` → `/sluzby/`, 301) a pro neexistující adresy používají vlastní `404.html`. Aliasy a `.html` varianty z `_redirects` fungují jen na Netlify.
+- **GitHub Pages (projektové stránky účtu `JustVasa`) nelze použít:** uživatelský web `justvasa.github.io` má nastavenou vlastní doménu jiného webu, takže GitHub Pages automaticky přesměrovávají všechny projektové stránky pod ni. Publikování projektu `vodo-topo-pisan` jsem proto zrušil (Pages jsou vypnuté, na uživatelský web ani jeho doménu se nijak nesahalo). Repozitář `JustVasa/vodo-topo-pisan` zůstal jako záložní kopie kódu.
+- **Netlify (účet `vasamariarich`) je zablokované limitem:** při pokusu o nahrání (28. 12. 2026) vrátilo API „Account credit usage exceeded – new deploys are blocked until credits are added“. Po doplnění nebo obnovení kreditů na účtu stačí web nahrát (viz níže).
+- **Nejjednodušší cesta k ostrému spuštění:** vlastní doména (např. `vodotopo-pisan.cz`) nebo libovolný statický hosting, kam se nahraje obsah složky `vodo-topo-pisan/`.
 
-> **Poznámka z historie nasazení:** při prvním pokusu (28. 12. 2026) jsem web zkoušel nahrát i na Netlify, ale účet `vasamariarich` měl vyčerpaný limit na nové deploye („Account credit usage exceeded – new deploys are blocked until credits are added“). Založený prázdný netlify projekt jsem proto smazal a web nasadil na GitHub Pages. Soubory `_headers` a `_redirects` v projektu zůstávají připravené, kdybyste se na Netlify nebo Cloudflare Pages později přesunuli.
+### Nahrání na hosting
 
-### Jiný hosting
-
-- **Netlify / Cloudflare Pages:** build command prázdný, publish directory `.`; `_headers` zajistí bezpečnostní hlavičky, CSP a cache, `_redirects` přesměruje varianty cest, `404.html` se použije automaticky. Po nasazení přepište adresu v metadatech (viz [Doména](#6-doména)).
+- **Netlify:** po vyřešení kreditů na účtu přetáhněte obsah složky `vodo-topo-pisan/` do *Deploys* (build command prázdný, publish directory `.`), nebo přes CLI `npx netlify-cli deploy --prod --dir .`. `_headers` zajistí bezpečnostní hlavičky, CSP a cache, `_redirects` přesměruje varianty cest a `404.html` se použije automaticky.
+- **Cloudflare Pages:** build command prázdný, output directory `.`; `_headers` funguje, syntaxi `_redirects` zkontrolujte.
 - **Klasický FTP / Apache hosting:** nahrajte celý obsah včetně podsložek `sluzby/`, `pujcovna/`, `moje-prace/`, `o-mne/`, `reference/`, `kontaktujte-me/`, `ochrana-osobnich-udaju/` s jejich `index.html`; nastavte `ErrorDocument 404 /404.html` a HTTPS. `_headers` a `_redirects` Apache ignoruje – hlavičky lze nastavit v `.htaccess`, přesměrování pravidly `Redirect 301`. Díky relativním odkazům funguje web i v podadresáři.
+- **Vlastní doména:** nasměrujte DNS na hosting a před nahráním hromadně nahraďte zástupnou adresu `vodo-topo-pisan.netlify.app` finální doménou podle [taháku](#6-doména). Relativní odkazy měnit nemusíte.
 
 ### Po nasazení
 

@@ -351,6 +351,11 @@ Zkopírujte `o-mne/index.html`, upravte `<title>`, meta popis, canonical, Open G
 
   (U stránky O mně je LCP na simulovaném pomalém 4G pomalejší kvůli detailní fotce rozvodů – v reálném provozu je načtení okamžité; případně lze fotku zmenšit nebo vyměnit za méně detailní.)
 
+- **Produkční kontrola (GitHub Pages, 28. 12. 2026):**
+  - všech 8 stránek ze `sitemap.xml` vrací 200 na `https://kovorojek.cz/vodo-topo-pisan/`, neexistující cesta vrací 404 s vlastní stránkou, `/sluzby` (bez lomítka) → 301 `/sluzby/`, `justvasa.github.io/vodo-topo-pisan/` → 301 `kovorojek.cz/vodo-topo-pisan/`.
+  - na produkci znovu ověřeno: **83/83 funkčních testů**, **axe-core 0 porušení** (desktop + mobil + stavy menu/lightbox/formulář), **9 stránek × 15 šířek bez přetečení**, konzole bez chyb, žádné externí requesty.
+  - Lighthouse na produkci (domů): mobil **99 / 100 / 100 / 100** (LCP 1,4 s, CLS 0), desktop **100 / 100 / 100 / 100** (LCP 0,3 s).
+
 ---
 
 ## Nasazení
